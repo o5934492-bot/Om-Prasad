@@ -1,0 +1,12 @@
+{
+  "name": "AGO SMART AI",
+  "description": "AGO SMART AI — Apne Khet Se Bhavishya Tak, AI ka Saath! AI-powered smart agriculture platform and verified direct crop market for Indian farmers and buyers.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

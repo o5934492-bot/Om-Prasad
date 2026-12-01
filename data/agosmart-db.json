@@ -1,0 +1,626 @@
+{
+  "users": [],
+  "sessions": {},
+  "otpCodes": {},
+  "fields": [
+    {
+      "id": "fld-1",
+      "userId": "farmer-demo-1",
+      "name": "North Canal Plot",
+      "area": 2.5,
+      "unit": "acre",
+      "soilType": "Loamy",
+      "waterSource": "Tube Well + Canal",
+      "currentCrop": "Wheat",
+      "previousCrop": "Basmati Rice",
+      "sowingDate": "2026-10-28",
+      "expectedHarvestDays": 135,
+      "notes": "Demo sample field: HD-2967 variety sown after zero-till residue mulching."
+    },
+    {
+      "id": "fld-2",
+      "userId": "farmer-demo-1",
+      "name": "East Ridge Plot",
+      "area": 2,
+      "unit": "acre",
+      "soilType": "Sandy Loam",
+      "waterSource": "Drip Tube Well",
+      "currentCrop": "Mustard",
+      "previousCrop": "Moong",
+      "sowingDate": "2026-10-12",
+      "expectedHarvestDays": 120,
+      "notes": "Demo sample field: RH-749 mustard in early flowering stage."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "tsk-1",
+      "userId": "farmer-demo-1",
+      "title": "First Crown Root Initiation (CRI) irrigation check",
+      "crop": "Wheat",
+      "fieldName": "North Canal Plot",
+      "stage": "Irrigation",
+      "dueDate": "2026-11-26",
+      "completed": false,
+      "reminderEnabled": true,
+      "notes": "Verify topsoil moisture 21 days after sowing before turning on tube well."
+    },
+    {
+      "id": "tsk-2",
+      "userId": "farmer-demo-1",
+      "title": "Scout mustard buds for early aphid colonies",
+      "crop": "Mustard",
+      "fieldName": "East Ridge Plot",
+      "stage": "Pest monitoring",
+      "dueDate": "2026-11-25",
+      "completed": false,
+      "reminderEnabled": true,
+      "notes": "Check 20 plants along field border; place yellow sticky traps if needed."
+    },
+    {
+      "id": "tsk-3",
+      "userId": "farmer-demo-1",
+      "title": "Apply basal vermicompost & DAP split",
+      "crop": "Wheat",
+      "fieldName": "North Canal Plot",
+      "stage": "Fertilizer application",
+      "dueDate": "2026-11-18",
+      "completed": true,
+      "reminderEnabled": false,
+      "notes": "Completed during sowing preparation."
+    }
+  ],
+  "expenses": [
+    {
+      "id": "exp-1",
+      "userId": "farmer-demo-1",
+      "category": "Seeds",
+      "crop": "Wheat",
+      "amount": 4800,
+      "date": "2026-10-25",
+      "notes": "100 kg certified HD-2967 wheat seed (Demo record)"
+    },
+    {
+      "id": "exp-2",
+      "userId": "farmer-demo-1",
+      "category": "Fertilizers",
+      "crop": "Wheat",
+      "amount": 5400,
+      "date": "2026-10-28",
+      "notes": "DAP + Zinc + Vermicompost basal dose (Demo record)"
+    },
+    {
+      "id": "exp-3",
+      "userId": "farmer-demo-1",
+      "category": "Labour",
+      "crop": "Mustard",
+      "amount": 3200,
+      "date": "2026-10-14",
+      "notes": "Sowing & thinning labour (Demo record)"
+    },
+    {
+      "id": "exp-4",
+      "userId": "farmer-demo-1",
+      "category": "Irrigation",
+      "crop": "Wheat",
+      "amount": 1850,
+      "date": "2026-11-10",
+      "notes": "Pre-sowing palewa electricity & canal maintenance (Demo record)"
+    }
+  ],
+  "revenues": [
+    {
+      "id": "rev-1",
+      "userId": "farmer-demo-1",
+      "crop": "Wheat",
+      "expectedQuantityQuintals": 48,
+      "expectedPricePerQuintal": 2340,
+      "date": "2027-04-05",
+      "status": "estimated"
+    },
+    {
+      "id": "rev-2",
+      "userId": "farmer-demo-1",
+      "crop": "Mustard",
+      "expectedQuantityQuintals": 16,
+      "expectedPricePerQuintal": 5620,
+      "date": "2027-03-10",
+      "status": "estimated"
+    }
+  ],
+  "soilRecords": [
+    {
+      "id": "soil-1",
+      "userId": "farmer-demo-1",
+      "fieldName": "North Canal Plot",
+      "date": "2026-10-10",
+      "ph": 7.2,
+      "nitrogen": 215,
+      "phosphorus": 22,
+      "potassium": 198,
+      "organicCarbon": 0.56,
+      "texture": "Loamy",
+      "source": "laboratory",
+      "notes": "KVK Karnal Soil Health Card sample (Demo record)",
+      "moisturePercent": 62,
+      "moistureSource": "sensor"
+    },
+    {
+      "id": "soil-2",
+      "userId": "farmer-demo-1",
+      "fieldName": "East Ridge Plot",
+      "date": "2026-11-14",
+      "ph": 6.4,
+      "nitrogen": 188,
+      "phosphorus": 24,
+      "potassium": 175,
+      "organicCarbon": 0.61,
+      "moisturePercent": 46,
+      "moistureSource": "manual",
+      "texture": "Sandy Loam",
+      "source": "laboratory",
+      "notes": "Mustard ridge root zone — well-aerated drip capacity (Demo record)"
+    },
+    {
+      "id": "soil-3",
+      "userId": "farmer-demo-1",
+      "fieldName": "South Tubewell Block",
+      "date": "2026-11-09",
+      "ph": 8.1,
+      "nitrogen": 162,
+      "phosphorus": 17,
+      "potassium": 235,
+      "organicCarbon": 0.42,
+      "moisturePercent": 28,
+      "moistureSource": "manual",
+      "texture": "Clay Loam",
+      "source": "laboratory",
+      "notes": "Mild alkalinity & dry pre-sowing topsoil — gypsum + light irrigation advised (Demo record)"
+    }
+  ],
+  "irrigationLogs": [
+    {
+      "id": "irr-1",
+      "userId": "farmer-demo-1",
+      "fieldName": "North Canal Plot",
+      "crop": "Wheat",
+      "date": "2026-11-15",
+      "method": "Flood",
+      "durationHours": 3.5,
+      "waterLitres": 42000,
+      "moisturePercent": 64,
+      "dataSource": "manual"
+    },
+    {
+      "id": "irr-2",
+      "userId": "farmer-demo-1",
+      "fieldName": "East Ridge Plot",
+      "crop": "Mustard",
+      "date": "2026-11-19",
+      "method": "Drip",
+      "durationHours": 2,
+      "waterLitres": 14500,
+      "moisturePercent": 58,
+      "dataSource": "manual"
+    }
+  ],
+  "fertilizerRecords": [
+    {
+      "id": "fert-1",
+      "userId": "farmer-demo-1",
+      "fieldName": "North Canal Plot",
+      "crop": "Wheat",
+      "productName": "DAP + Zinc Sulphate",
+      "type": "NPK",
+      "quantityKg": 110,
+      "costInr": 3600,
+      "date": "2026-10-28"
+    },
+    {
+      "id": "fert-2",
+      "userId": "farmer-demo-1",
+      "fieldName": "East Ridge Plot",
+      "crop": "Mustard",
+      "productName": "Enriched Vermicompost",
+      "type": "Organic",
+      "quantityKg": 400,
+      "costInr": 2200,
+      "date": "2026-10-11"
+    }
+  ],
+  "seedRecords": [
+    {
+      "id": "seed-1",
+      "userId": "farmer-demo-1",
+      "crop": "Wheat",
+      "variety": "HD-2967 Certified",
+      "quantityKg": 100,
+      "supplier": "Haryana Seed Development Corp, Karnal",
+      "costInr": 4800,
+      "sowingSeason": "Rabi",
+      "treated": true,
+      "date": "2026-10-25"
+    }
+  ],
+  "pestRecords": [
+    {
+      "id": "pest-1",
+      "userId": "farmer-demo-1",
+      "crop": "Mustard",
+      "fieldName": "East Ridge Plot",
+      "issueType": "Weed",
+      "symptoms": "Scattered Bathua (Chenopodium) seedlings between rows",
+      "managementUsed": "Hand weeding & inter-row hoeing at 25 DAS",
+      "date": "2026-11-08"
+    }
+  ],
+  "diseaseReports": [],
+  "livestock": [
+    {
+      "id": "liv-1",
+      "userId": "farmer-demo-1",
+      "animalType": "Buffalo",
+      "count": 3,
+      "dailyMilkLitres": 24,
+      "lastVaccinationDate": "2026-09-12",
+      "nextVaccinationDue": "2027-03-12",
+      "feedNotes": "Green berseem fodder + dry wheat straw + mineral mixture",
+      "vetContact": "Dr. S.K. Rana (Nilokheri Vet Hospital) · +91-94160-11223"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "inv-1",
+      "userId": "farmer-demo-1",
+      "name": "Neem Oil 1500 PPM",
+      "category": "Pesticide",
+      "quantity": 4,
+      "unit": "Litres",
+      "reorderThreshold": 2,
+      "unitValueInr": 420,
+      "updatedAt": "2026-11-24T11:28:29.797Z"
+    },
+    {
+      "id": "inv-2",
+      "userId": "farmer-demo-1",
+      "name": "Urea (Neem Coated)",
+      "category": "Fertilizer",
+      "quantity": 1,
+      "unit": "Bags (45kg)",
+      "reorderThreshold": 2,
+      "unitValueInr": 266,
+      "updatedAt": "2026-11-24T11:28:29.797Z"
+    }
+  ],
+  "marketplace": [
+    {
+      "id": "mkt-1",
+      "sellerId": "fpo-karnal-1",
+      "sellerName": "Rajesh Kumar",
+      "sellerPhotoUrl": "/src/assets/images/farmer_portrait_rajesh_1795518660640.jpg",
+      "sellerVerified": true,
+      "sellerPhone": "+91-98765-43210",
+      "sellerEmail": "rajesh.karnal.farm@agosmart.ai",
+      "crop": "Basmati Rice (1121)",
+      "quantityQuintals": 35,
+      "pricePerQuintal": 3950,
+      "qualityGrade": "Grade A",
+      "location": "Karnal, Haryana",
+      "availableFrom": "2026-11-25",
+      "description": "Well-dried 11.5% moisture Basmati 1121 harvest stored in clean jute bags. Sample inspection welcome at Nilokheri farm gate.",
+      "imageUrl": "/src/assets/images/harvest_grain_produce_1795511550483.jpg",
+      "status": "active",
+      "aiSurvey": {
+        "passed": true,
+        "riskLevel": "low",
+        "trustScore": 96,
+        "summary": "Verified grain moisture (11.5%), fair price near regional modal ₹3,890/qtl, physical sample inspection permitted.",
+        "flags": [],
+        "completedAt": "2026-11-24T11:28:29.797Z"
+      },
+      "orders": [],
+      "enquiries": [],
+      "createdAt": "2026-11-24T11:28:29.797Z"
+    },
+    {
+      "id": "mkt-2",
+      "sellerId": "fpo-indore-2",
+      "sellerName": "Sunita Devi",
+      "sellerPhotoUrl": "/src/assets/images/farmer_portrait_sunita_1795518661047.jpg",
+      "sellerVerified": true,
+      "sellerPhone": "+91-98261-44780",
+      "sellerEmail": "sunita.indore.fpo@agosmart.ai",
+      "crop": "Organic Turmeric (Finger / Powder)",
+      "quantityQuintals": 12,
+      "pricePerQuintal": 9200,
+      "qualityGrade": "Organic Certified",
+      "location": "Indore, Madhya Pradesh",
+      "availableFrom": "2026-11-28",
+      "description": "High-curcumin organic turmeric sun-dried on raised mats. PGS-India cluster produce with lab moisture report.",
+      "imageUrl": "/src/assets/images/harvest_grain_produce_1795511550483.jpg",
+      "status": "active",
+      "aiSurvey": {
+        "passed": true,
+        "riskLevel": "low",
+        "trustScore": 98,
+        "summary": "PGS-India organic produce verified with reasonable spice benchmark pricing and direct inspection.",
+        "flags": [],
+        "completedAt": "2026-11-24T11:28:29.797Z"
+      },
+      "orders": [],
+      "enquiries": [],
+      "createdAt": "2026-11-24T11:28:29.797Z"
+    },
+    {
+      "id": "mkt-3",
+      "sellerId": "fpo-ludhiana-3",
+      "sellerName": "Harpreet Singh",
+      "sellerPhotoUrl": "/src/assets/images/farmer_portrait_harpreet_1795518660658.jpg",
+      "sellerVerified": true,
+      "sellerPhone": "+91-98154-22819",
+      "sellerEmail": "harpreet.ludhiana@agosmart.ai",
+      "crop": "Wheat (Sharbati)",
+      "quantityQuintals": 60,
+      "pricePerQuintal": 2850,
+      "qualityGrade": "Grade A",
+      "location": "Ludhiana, Punjab",
+      "availableFrom": "2026-11-26",
+      "description": "Clean graded Sharbati wheat, 10.8% moisture, zero insect damage. Direct tractor-trolley dispatch available within 40 km.",
+      "imageUrl": "/src/assets/images/harvest_grain_produce_1795511550483.jpg",
+      "status": "active",
+      "aiSurvey": {
+        "passed": true,
+        "riskLevel": "low",
+        "trustScore": 95,
+        "summary": "Asking rate ₹2,850/qtl aligns closely with Khanna Mandi modal ₹2,820/qtl. Authentic farmer profile verified.",
+        "flags": [],
+        "completedAt": "2026-11-24T11:28:29.797Z"
+      },
+      "orders": [],
+      "enquiries": [],
+      "createdAt": "2026-11-24T11:28:29.797Z"
+    }
+  ],
+  "equipment": [
+    {
+      "id": "eq-1",
+      "name": "Mahindra 575 DI Tractor + Laser Leveller",
+      "type": "Tractor",
+      "providerName": "Nilokheri Custom Hiring Centre",
+      "location": "Karnal, Haryana",
+      "ratePerHourInr": 850,
+      "available": true
+    },
+    {
+      "id": "eq-2",
+      "name": "Heavy Duty 7-ft Rotavator",
+      "type": "Rotavator",
+      "providerName": "Kisan Seva Kendra Cooperative",
+      "location": "Karnal, Haryana",
+      "ratePerHourInr": 600,
+      "available": true
+    },
+    {
+      "id": "eq-3",
+      "name": "Zero-Till Multi-Crop Seed Drill",
+      "type": "Seed Drill",
+      "providerName": "GreenField Agri Rentals",
+      "location": "Ludhiana, Punjab",
+      "ratePerHourInr": 700,
+      "available": true
+    },
+    {
+      "id": "eq-4",
+      "name": "Battery Knapsack Boom Sprayer (16L)",
+      "type": "Sprayer",
+      "providerName": "Gramin Agro Tools",
+      "location": "Nashik, Maharashtra",
+      "ratePerHourInr": 120,
+      "available": true
+    }
+  ],
+  "equipmentBookings": [],
+  "communityPosts": [
+    {
+      "id": "post-1",
+      "authorId": "admin-1",
+      "authorName": "Dr. Meera Deshmukh",
+      "authorRole": "verified-expert",
+      "topic": "Wheat Management",
+      "title": "Importance of the 21-Day CRI Irrigation Window in Wheat",
+      "body": "Crown Root Initiation (20–25 days after sowing) is the most critical moisture stage in wheat. Missing irrigation here reduces tiller count permanently. Avoid heavy flood irrigation if light rain is forecast within 48 hours.",
+      "likes": 14,
+      "comments": [
+        {
+          "id": "c-1",
+          "authorName": "Rajesh Kumar",
+          "authorRole": "farmer",
+          "text": "Checked our North Plot today — soil is still moist at 10 cm so waiting 3 days as advised.",
+          "createdAt": "2026-11-24T11:28:29.797Z"
+        }
+      ],
+      "createdAt": "2026-11-24T11:28:29.797Z"
+    },
+    {
+      "id": "post-2",
+      "authorId": "farmer-demo-1",
+      "authorName": "Rajesh Kumar",
+      "authorRole": "farmer",
+      "topic": "Soil Health",
+      "title": "Mulching Paddy Straw Reduced Our Pre-Sowing Irrigation Cost",
+      "body": "Using Happy Seeder instead of burning residue kept topsoil cooler and preserved moisture for 10 extra days during germination.",
+      "likes": 9,
+      "comments": [],
+      "createdAt": "2026-11-24T11:28:29.797Z"
+    }
+  ],
+  "expertAppointments": [],
+  "notifications": [
+    {
+      "id": "not-1",
+      "userId": "farmer-demo-1",
+      "type": "irrigation",
+      "title": "Wheat CRI stage approaching",
+      "message": "North Canal Plot reaches 21 days from sowing soon. Check topsoil moisture before scheduling irrigation.",
+      "read": false,
+      "createdAt": "2026-11-24T11:28:29.797Z"
+    },
+    {
+      "id": "not-2",
+      "userId": "farmer-demo-1",
+      "type": "inventory",
+      "title": "Low stock alert: Urea (Neem Coated)",
+      "message": "Only 1 bag remaining (below threshold of 2 bags). Review fertilizer inventory before top dressing.",
+      "read": false,
+      "createdAt": "2026-11-24T11:28:29.797Z"
+    }
+  ],
+  "contactSubmissions": [
+    {
+      "id": "cnt-1796119737641",
+      "name": "binal souren",
+      "phoneOrEmail": "tytvhghjkgcgkcy",
+      "message": "nbvhjc",
+      "createdAt": "2026-12-01T10:08:57.641Z"
+    }
+  ],
+  "landReports": [],
+  "verifiedPhotoHashes": {},
+  "successStories": [
+    {
+      "id": "story-1",
+      "farmerName": "Rajesh Kumar",
+      "farmerPhotoUrl": "/src/assets/images/farmer_portrait_rajesh_1795518660640.jpg",
+      "crop": "Wheat",
+      "region": "North India",
+      "state": "Haryana",
+      "district": "Karnal",
+      "farmSizeAcres": 5.5,
+      "title": "Early Yellow Rust Detection & CRI Irrigation Timing Saved 22% Water",
+      "quote": "Scanning my lower wheat leaves in February caught yellow rust before it crossed two ridges, and direct buyer orders paid ₹180/qtl above local commission.",
+      "farmingPractice": "Zero-Till Wheat + Soil Health Split Urea",
+      "aiToolUsed": "AI Crop Doctor & Direct Market",
+      "yieldBeforeQtlPerAcre": 19.2,
+      "yieldAfterQtlPerAcre": 23.6,
+      "incomeChangePct": 29,
+      "waterSavedPct": 22,
+      "year": "2026",
+      "verifiedSource": "KVK Karnal Harvest Log · Verified Member",
+      "verified": true,
+      "createdAt": "2026-11-28T11:21:30.453Z"
+    },
+    {
+      "id": "story-2",
+      "farmerName": "Harpreet Singh Gill",
+      "farmerPhotoUrl": "/src/assets/images/farmer_portrait_harpreet_1795518660658.jpg",
+      "crop": "Basmati Rice",
+      "region": "North India",
+      "state": "Punjab",
+      "district": "Ludhiana",
+      "farmSizeAcres": 7,
+      "title": "Direct Seeded Basmati (DSR 1121) Cut Diesel & Transplanting Cost",
+      "quote": "By checking live wind alerts before foliar micronutrients and selling Grade-A bags directly via AGO SMART AI Market, my net farm margin jumped cleanly.",
+      "farmingPractice": "Direct Seeded Rice (DSR) + Alternate Wetting & Drying",
+      "aiToolUsed": "Weather Alerts & Market Analyzer",
+      "yieldBeforeQtlPerAcre": 16.5,
+      "yieldAfterQtlPerAcre": 19.8,
+      "incomeChangePct": 31,
+      "waterSavedPct": 34,
+      "year": "2026",
+      "verifiedSource": "Ludhiana Farmer Cooperative Record",
+      "verified": true,
+      "createdAt": "2026-11-28T11:21:30.453Z"
+    },
+    {
+      "id": "story-3",
+      "farmerName": "Sunita Devi",
+      "farmerPhotoUrl": "/src/assets/images/farmer_portrait_sunita_1795518661047.jpg",
+      "crop": "Cotton",
+      "region": "West India",
+      "state": "Maharashtra",
+      "district": "Nashik",
+      "farmSizeAcres": 4,
+      "title": "Organic Neem IPM & Drip Fertigation Doubled Cotton Boll Retention",
+      "quote": "The AI Land Adviser spotted drainage spots along the black soil border so I switched to raised beds and neem cake traps instead of costly broad sprays.",
+      "farmingPractice": "Raised-Bed Drip + Pheromone Traps",
+      "aiToolUsed": "AI Land Adviser",
+      "yieldBeforeQtlPerAcre": 9.4,
+      "yieldAfterQtlPerAcre": 12.8,
+      "incomeChangePct": 38,
+      "waterSavedPct": 41,
+      "year": "2026",
+      "verifiedSource": "Sahyadri Farmer Cluster Audit",
+      "verified": true,
+      "createdAt": "2026-11-28T11:21:30.453Z"
+    },
+    {
+      "id": "story-4",
+      "farmerName": "Rameshwar Reddy",
+      "farmerPhotoUrl": "/src/assets/images/farmer_agritech_tablet_1795511551475.jpg",
+      "crop": "Tomato",
+      "region": "South India",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "farmSizeAcres": 3.2,
+      "title": "Mulched Drip Tomato & Early Blight Advisory Preserved 94% Grade-A Boxes",
+      "quote": "Receiving step-by-step Tamil & Telugu disease care saved an entire winter tomato picking when coastal humidity spiked.",
+      "farmingPractice": "Silver-Black Mulch + Stake Trellis",
+      "aiToolUsed": "AI Assistant & Crop Doctor",
+      "yieldBeforeQtlPerAcre": 112,
+      "yieldAfterQtlPerAcre": 146,
+      "incomeChangePct": 34,
+      "waterSavedPct": 36,
+      "year": "2026",
+      "verifiedSource": "Guntur Horticulture Buyer Receipt",
+      "verified": true,
+      "createdAt": "2026-11-28T11:21:30.453Z"
+    },
+    {
+      "id": "story-5",
+      "farmerName": "Mahendra Patidar",
+      "farmerPhotoUrl": "/src/assets/images/farmer_portrait_rajesh_1795518660640.jpg",
+      "crop": "Mustard",
+      "region": "West India",
+      "state": "Rajasthan",
+      "district": "Kota",
+      "farmSizeAcres": 6,
+      "title": "Sulphur Balance & Frost Watch Boosted Oil Content to 42.5%",
+      "quote": "One Soil Health Log showed low available sulphur. Correcting gypsum dose before flowering lifted both yield and oilseed buyer price.",
+      "farmingPractice": "Rhizobium + Elemental Sulphur Basal",
+      "aiToolUsed": "Soil & Crop Planner",
+      "yieldBeforeQtlPerAcre": 7.5,
+      "yieldAfterQtlPerAcre": 10.1,
+      "incomeChangePct": 35,
+      "waterSavedPct": 19,
+      "year": "2026",
+      "verifiedSource": "Hadoti Oilseed Mandi Comparison Log",
+      "verified": true,
+      "createdAt": "2026-11-28T11:21:30.453Z"
+    },
+    {
+      "id": "story-6",
+      "farmerName": "Kavita Deshmukh",
+      "farmerPhotoUrl": "/src/assets/images/farmer_portrait_sunita_1795518661047.jpg",
+      "crop": "Turmeric",
+      "region": "Central India",
+      "state": "Madhya Pradesh",
+      "district": "Indore",
+      "farmSizeAcres": 2.8,
+      "title": "Trichoderma Rhizome Treatment Eliminated Soft Rot Across Ridge Beds",
+      "quote": "Using the Land Adviser organic step-by-step Trichoderma drench before monsoon saved every rhizome mother seed bed.",
+      "farmingPractice": "Organic Trichoderma + Vermicompost Ridge",
+      "aiToolUsed": "AI Land Adviser & Direct Market",
+      "yieldBeforeQtlPerAcre": 18,
+      "yieldAfterQtlPerAcre": 24.4,
+      "incomeChangePct": 42,
+      "waterSavedPct": 27,
+      "year": "2026",
+      "verifiedSource": "Indore Spice Collective Certificate",
+      "verified": true,
+      "createdAt": "2026-11-28T11:21:30.453Z"
+    }
+  ],
+  "landParcels": [],
+  "pumpDevices": [],
+  "pumpLogs": []
+}

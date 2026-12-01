@@ -1,0 +1,248 @@
+{
+  "entities": {
+    "PublicUserProfile": {
+      "title": "Public User Profile",
+      "description": "Publicly visible non-sensitive identity card for farmers and customers on the KISAN SETU marketplace.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["farmer", "customer", "admin"] },
+        "district": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 300000 },
+        "verifiedIdentity": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "verifiedIdentity", "updatedAt"]
+    },
+    "PrivateUserProfile": {
+      "title": "Private User Profile",
+      "description": "Owner-only PII and farm configuration profile isolated from public listing reads.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "emailVerified": { "type": "boolean" },
+        "phone": { "type": "string", "maxLength": 20 },
+        "authProvider": { "type": "string", "enum": ["google", "apple", "password"] },
+        "role": { "type": "string", "enum": ["farmer", "customer", "admin"] },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "district": { "type": "string", "maxLength": 80 },
+        "village": { "type": "string", "maxLength": 80 },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": [
+            "en", "hi", "bn", "mr", "te", "ta", "gu", "ur", "kn", "or", "ml", "pa",
+            "as", "mai", "sat", "ks", "ne", "kok", "sd", "doi", "mni", "brx", "sa",
+            "es", "fr", "ar", "pt", "de", "it", "ru", "zh", "ja", "ko", "id", "ms",
+            "th", "vi", "tr", "sw", "fa", "pl", "nl", "uk", "fil"
+          ]
+        },
+        "landArea": { "type": "number" },
+        "landUnit": { "type": "string", "enum": ["acre", "hectare", "bigha"] },
+        "soilType": { "type": "string", "maxLength": 60 },
+        "waterSource": { "type": "string", "maxLength": 80 },
+        "farmingMethod": { "type": "string", "enum": ["conventional", "organic", "mixed"] },
+        "photoUrl": { "type": "string", "maxLength": 300000 },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "emailVerified", "role", "name", "onboardingCompleted", "createdAt"]
+    },
+    "MarketplaceListing": {
+      "title": "Marketplace Crop Listing",
+      "description": "AI-survey-verified direct farmer crop listing available for buyers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sellerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "sellerPhotoUrl": { "type": "string", "maxLength": 300000 },
+        "sellerVerified": { "type": "boolean" },
+        "crop": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "quantityQuintals": { "type": "number" },
+        "pricePerQuintal": { "type": "number" },
+        "qualityGrade": { "type": "string", "enum": ["Grade A", "Grade B", "Organic Certified"] },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "availableFrom": { "type": "string", "maxLength": 20 },
+        "description": { "type": "string", "maxLength": 800 },
+        "imageUrl": { "type": "string", "maxLength": 300000 },
+        "status": { "type": "string", "enum": ["active", "flagged", "sold"] },
+        "aiSurveyPassed": { "type": "boolean" },
+        "aiSurveySummary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "sellerId",
+        "sellerName",
+        "crop",
+        "quantityQuintals",
+        "pricePerQuintal",
+        "qualityGrade",
+        "location",
+        "status",
+        "aiSurveyPassed",
+        "createdAt"
+      ]
+    },
+    "CropOrder": {
+      "title": "Direct Crop Purchase Order",
+      "description": "Direct purchase order placed by an authenticated buyer against a verified crop listing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "listingId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "buyerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "crop": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "quantityQuintals": { "type": "number" },
+        "totalInr": { "type": "number" },
+        "deliveryMode": { "type": "string", "enum": ["Farm Gate Pickup", "Local Mandi Delivery"] },
+        "note": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["Requested", "Confirmed", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "listingId",
+        "buyerId",
+        "buyerName",
+        "sellerId",
+        "crop",
+        "quantityQuintals",
+        "totalInr",
+        "deliveryMode",
+        "status",
+        "createdAt"
+      ]
+    },
+    "SuccessStory": {
+      "title": "Farmer Success Story",
+      "description": "Verified real-world Indian farmer testimonial and yield/income productivity outcome.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "farmerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "farmerPhotoUrl": { "type": "string", "maxLength": 300000 },
+        "crop": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "region": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "farmSizeAcres": { "type": "number" },
+        "title": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "farmingPractice": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "aiToolUsed": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "yieldBeforeQtlPerAcre": { "type": "number" },
+        "yieldAfterQtlPerAcre": { "type": "number" },
+        "incomeChangePct": { "type": "number" },
+        "waterSavedPct": { "type": "number" },
+        "year": { "type": "string", "maxLength": 10 },
+        "verifiedSource": { "type": "string", "maxLength": 160 },
+        "verified": { "type": "boolean" },
+        "createdByUserId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "farmerName",
+        "crop",
+        "region",
+        "state",
+        "district",
+        "title",
+        "quote",
+        "yieldBeforeQtlPerAcre",
+        "yieldAfterQtlPerAcre",
+        "incomeChangePct",
+        "waterSavedPct",
+        "verified",
+        "createdByUserId",
+        "createdAt"
+      ]
+    },
+    "WifiPumpDevice": {
+      "title": "Wi-Fi Motor Pump Device",
+      "description": "Owner-scoped Wi-Fi agricultural motor pump relay controller configuration and status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "fieldName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "wifiSsid": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "controllerType": { "type": "string", "enum": ["esp32-http", "shelly-tasmota", "webhook"] },
+        "endpointUrl": { "type": "string", "minLength": 7, "maxLength": 240 },
+        "relayPin": { "type": "number" },
+        "horsePower": { "type": "number" },
+        "autoShutoffMinutes": { "type": "number" },
+        "dryRunCutoffMins": { "type": "number" },
+        "status": { "type": "string", "enum": ["idle", "running"] },
+        "lastStartedAt": { "type": "string", "maxLength": 64 },
+        "autoShutoffAt": { "type": "string", "maxLength": 64 },
+        "totalRuntimeMinutes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "name", "fieldName", "wifiSsid", "controllerType",
+        "endpointUrl", "relayPin", "horsePower", "autoShutoffMinutes",
+        "dryRunCutoffMins", "status", "totalRuntimeMinutes", "createdAt"
+      ]
+    },
+    "EmailScanReport": {
+      "title": "Email Security Scan Report",
+      "description": "Owner-scoped agricultural email phishing & scam analysis report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "senderEmail": { "type": "string", "maxLength": 180 },
+        "subject": { "type": "string", "maxLength": 240 },
+        "bodyPreview": { "type": "string", "maxLength": 400 },
+        "verdict": { "type": "string", "enum": ["Safe", "Suspicious", "High-Risk Scam"] },
+        "riskScore": { "type": "number" },
+        "category": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "replyGuidance": { "type": "string", "maxLength": 400 },
+        "source": { "type": "string", "enum": ["gemini-ai", "heuristic"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "subject", "verdict", "riskScore", "category", "summary", "source", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users_public/{userId}": {
+      "schema": { "$ref": "#/entities/PublicUserProfile" },
+      "description": "Public seller/buyer display profile without email or phone PII."
+    },
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/PrivateUserProfile" },
+      "description": "Owner-only PII and personal farm preferences."
+    },
+    "/users/{userId}/pump_devices/{pumpId}": {
+      "schema": { "$ref": "#/entities/WifiPumpDevice" },
+      "description": "Owner-only Wi-Fi motor pump devices and operational timer state."
+    },
+    "/users/{userId}/email_scans/{scanId}": {
+      "schema": { "$ref": "#/entities/EmailScanReport" },
+      "description": "Owner-only email security & scam scanner reports."
+    },
+    "/marketplace/{listingId}": {
+      "schema": { "$ref": "#/entities/MarketplaceListing" },
+      "description": "Publicly readable AI-verified crop marketplace listings; only verified farmers can publish."
+    },
+    "/marketplace/{listingId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/CropOrder" },
+      "description": "Buyer direct orders under a listing; readable/writable strictly by buyer, listing seller, or admin."
+    },
+    "/success_stories/{storyId}": {
+      "schema": { "$ref": "#/entities/SuccessStory" },
+      "description": "Verified farmer success stories and productivity outcomes filterable by crop and region."
+    }
+  }
+}

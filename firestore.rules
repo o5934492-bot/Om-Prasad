@@ -1,0 +1,406 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // Helper Functions (Zero-Trust ABAC)
+    // =========================================================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'o5934492@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.matches('^[a-zA-Z0-9_\\-]+$') && id.size() >= 1 && id.size() <= 128;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // =========================================================================
+    // Entity Validation Blueprints
+    // =========================================================================
+
+    function isValidPublicUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'verifiedIdentity', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'role', 'district', 'state', 'photoUrl', 'verifiedIdentity', 'updatedAt'])
+        && data.uid == request.auth.uid
+        && isValidString(data.displayName, 2, 80)
+        && (data.role in ['farmer', 'customer'] || isAdmin())
+        && data.verifiedIdentity is bool
+        && isValidString(data.updatedAt, 10, 64)
+        && (!('district' in data) || isValidString(data.district, 0, 80))
+        && (!('state' in data) || isValidString(data.state, 0, 80))
+        && (!('photoUrl' in data) || isValidString(data.photoUrl, 0, 300000));
+    }
+
+    function isValidPrivateUserProfile(data) {
+      return data.keys().hasAll(['uid', 'email', 'emailVerified', 'role', 'name', 'onboardingCompleted', 'createdAt'])
+        && data.keys().hasOnly([
+          'uid', 'email', 'emailVerified', 'phone', 'authProvider', 'role', 'name',
+          'state', 'district', 'village', 'preferredLanguage', 'landArea', 'landUnit',
+          'soilType', 'waterSource', 'farmingMethod', 'photoUrl', 'onboardingCompleted', 'createdAt'
+        ])
+        && data.uid == request.auth.uid
+        && isValidString(data.email, 5, 160)
+        && data.emailVerified == true
+        && (data.role in ['farmer', 'customer'] || isAdmin())
+        && isValidString(data.name, 2, 80)
+        && data.onboardingCompleted is bool
+        && isValidString(data.createdAt, 10, 64)
+        && (!('phone' in data) || isValidString(data.phone, 0, 20))
+        && (!('authProvider' in data) || data.authProvider in ['google', 'apple'])
+        && (!('state' in data) || isValidString(data.state, 0, 80))
+        && (!('district' in data) || isValidString(data.district, 0, 80))
+        && (!('village' in data) || isValidString(data.village, 0, 80))
+        && (!('preferredLanguage' in data) || data.preferredLanguage in [
+          'en', 'hi', 'bn', 'mr', 'te', 'ta', 'gu', 'ur', 'kn', 'or', 'ml', 'pa',
+          'as', 'mai', 'sat', 'ks', 'ne', 'kok', 'sd', 'doi', 'mni', 'brx', 'sa',
+          'es', 'fr', 'ar', 'pt', 'de', 'it', 'ru', 'zh', 'ja', 'ko', 'id', 'ms',
+          'th', 'vi', 'tr', 'sw', 'fa', 'pl', 'nl', 'uk', 'fil'
+        ])
+        && (!('landArea' in data) || (data.landArea is number && data.landArea >= 0 && data.landArea <= 100000))
+        && (!('landUnit' in data) || data.landUnit in ['acre', 'hectare', 'bigha'])
+        && (!('soilType' in data) || isValidString(data.soilType, 0, 60))
+        && (!('waterSource' in data) || isValidString(data.waterSource, 0, 80))
+        && (!('farmingMethod' in data) || data.farmingMethod in ['conventional', 'organic', 'mixed'])
+        && (!('photoUrl' in data) || isValidString(data.photoUrl, 0, 300000));
+    }
+
+    function isValidPumpDevice(data, pumpId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'name', 'fieldName', 'wifiSsid', 'controllerType',
+          'endpointUrl', 'relayPin', 'horsePower', 'autoShutoffMinutes',
+          'dryRunCutoffMins', 'status', 'totalRuntimeMinutes', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'name', 'fieldName', 'wifiSsid', 'controllerType',
+          'endpointUrl', 'relayPin', 'horsePower', 'autoShutoffMinutes',
+          'dryRunCutoffMins', 'status', 'lastStartedAt', 'autoShutoffAt',
+          'totalRuntimeMinutes', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.id == pumpId
+        && data.userId == request.auth.uid
+        && isValidString(data.name, 2, 60)
+        && isValidString(data.fieldName, 1, 80)
+        && isValidString(data.wifiSsid, 1, 64)
+        && data.controllerType in ['esp32-http', 'shelly-tasmota', 'webhook']
+        && isValidString(data.endpointUrl, 7, 240)
+        && data.endpointUrl.matches('^https?://.*')
+        && data.relayPin is number && data.relayPin >= 0 && data.relayPin <= 39
+        && data.horsePower is number && data.horsePower >= 0.5 && data.horsePower <= 50
+        && data.autoShutoffMinutes is number && data.autoShutoffMinutes >= 1 && data.autoShutoffMinutes <= 360
+        && data.dryRunCutoffMins is number && data.dryRunCutoffMins >= 1 && data.dryRunCutoffMins <= 60
+        && data.status in ['idle', 'running']
+        && (!('lastStartedAt' in data) || isValidString(data.lastStartedAt, 0, 64))
+        && (!('autoShutoffAt' in data) || isValidString(data.autoShutoffAt, 0, 64))
+        && data.totalRuntimeMinutes is number && data.totalRuntimeMinutes >= 0
+        && isValidString(data.createdAt, 10, 64);
+    }
+
+    function isValidMarketplaceListing(data) {
+      return data.keys().hasAll([
+          'id', 'sellerId', 'sellerName', 'crop', 'quantityQuintals',
+          'pricePerQuintal', 'qualityGrade', 'location', 'status', 'aiSurveyPassed', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'sellerId', 'sellerName', 'sellerPhotoUrl', 'sellerVerified',
+          'crop', 'quantityQuintals', 'pricePerQuintal', 'qualityGrade', 'location',
+          'availableFrom', 'description', 'imageUrl', 'status', 'aiSurveyPassed',
+          'aiSurveySummary', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.sellerId == request.auth.uid
+        && isValidString(data.sellerName, 2, 80)
+        && (!('sellerPhotoUrl' in data) || isValidString(data.sellerPhotoUrl, 0, 300000))
+        && (!('sellerVerified' in data) || data.sellerVerified is bool)
+        && isValidString(data.crop, 2, 80)
+        && data.quantityQuintals is number && data.quantityQuintals > 0 && data.quantityQuintals <= 50000
+        && data.pricePerQuintal is number && data.pricePerQuintal > 0 && data.pricePerQuintal <= 500000
+        && data.qualityGrade in ['Grade A', 'Grade B', 'Organic Certified']
+        && isValidString(data.location, 2, 120)
+        && (!('availableFrom' in data) || isValidString(data.availableFrom, 0, 20))
+        && (!('description' in data) || isValidString(data.description, 0, 800))
+        && (!('imageUrl' in data) || isValidString(data.imageUrl, 0, 300000))
+        && data.status in ['active', 'flagged', 'sold']
+        && data.aiSurveyPassed == true
+        && (!('aiSurveySummary' in data) || isValidString(data.aiSurveySummary, 0, 400))
+        && isValidString(data.createdAt, 10, 64);
+    }
+
+    function isValidCropOrder(data, listingId) {
+      return data.keys().hasAll([
+          'id', 'listingId', 'buyerId', 'buyerName', 'sellerId',
+          'crop', 'quantityQuintals', 'totalInr', 'deliveryMode', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'listingId', 'buyerId', 'buyerName', 'sellerId',
+          'crop', 'quantityQuintals', 'totalInr', 'deliveryMode', 'note', 'status', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.listingId == listingId
+        && data.buyerId == request.auth.uid
+        && data.buyerId != data.sellerId
+        && isValidString(data.buyerName, 2, 80)
+        && isValidId(data.sellerId)
+        && isValidString(data.crop, 2, 80)
+        && data.quantityQuintals is number && data.quantityQuintals > 0 && data.quantityQuintals <= 50000
+        && data.totalInr is number && data.totalInr > 0
+        && data.deliveryMode in ['Farm Gate Pickup', 'Local Mandi Delivery']
+        && (!('note' in data) || isValidString(data.note, 0, 400))
+        && data.status in ['Requested', 'Confirmed', 'Completed', 'Cancelled']
+        && isValidString(data.createdAt, 10, 64);
+    }
+
+    function isValidSuccessStory(data) {
+      return data.keys().hasAll([
+          'id', 'farmerName', 'crop', 'region', 'state', 'district',
+          'title', 'quote', 'yieldBeforeQtlPerAcre', 'yieldAfterQtlPerAcre',
+          'incomeChangePct', 'waterSavedPct', 'verified', 'createdByUserId', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'farmerName', 'farmerPhotoUrl', 'crop', 'region', 'state', 'district',
+          'farmSizeAcres', 'title', 'quote', 'farmingPractice', 'aiToolUsed',
+          'yieldBeforeQtlPerAcre', 'yieldAfterQtlPerAcre', 'incomeChangePct', 'waterSavedPct',
+          'year', 'verifiedSource', 'verified', 'createdByUserId', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && isValidString(data.farmerName, 2, 80)
+        && (!('farmerPhotoUrl' in data) || isValidString(data.farmerPhotoUrl, 0, 300000))
+        && isValidString(data.crop, 2, 80)
+        && isValidString(data.region, 2, 80)
+        && isValidString(data.state, 2, 80)
+        && isValidString(data.district, 2, 80)
+        && (!('farmSizeAcres' in data) || (data.farmSizeAcres is number && data.farmSizeAcres >= 0 && data.farmSizeAcres <= 10000))
+        && isValidString(data.title, 4, 160)
+        && isValidString(data.quote, 10, 800)
+        && (!('farmingPractice' in data) || isValidString(data.farmingPractice, 2, 120))
+        && (!('aiToolUsed' in data) || isValidString(data.aiToolUsed, 2, 80))
+        && data.yieldBeforeQtlPerAcre is number && data.yieldBeforeQtlPerAcre > 0 && data.yieldBeforeQtlPerAcre <= 2000
+        && data.yieldAfterQtlPerAcre is number && data.yieldAfterQtlPerAcre > 0 && data.yieldAfterQtlPerAcre <= 2000
+        && data.incomeChangePct is number && data.incomeChangePct >= -100 && data.incomeChangePct <= 1000
+        && data.waterSavedPct is number && data.waterSavedPct >= 0 && data.waterSavedPct <= 100
+        && (!('year' in data) || isValidString(data.year, 2, 10))
+        && (!('verifiedSource' in data) || isValidString(data.verifiedSource, 0, 160))
+        && data.verified is bool
+        && (data.verified == false || isAdmin())
+        && data.createdByUserId == request.auth.uid
+        && isValidString(data.createdAt, 10, 64);
+    }
+
+    function isValidEmailScan(data, scanId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'subject', 'verdict', 'riskScore', 'category', 'summary', 'source', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'senderName', 'senderEmail', 'subject', 'bodyPreview',
+          'verdict', 'riskScore', 'category', 'summary', 'replyGuidance', 'source', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.id == scanId
+        && data.userId == request.auth.uid
+        && (!('senderName' in data) || isValidString(data.senderName, 0, 120))
+        && (!('senderEmail' in data) || isValidString(data.senderEmail, 0, 180))
+        && isValidString(data.subject, 1, 240)
+        && (!('bodyPreview' in data) || isValidString(data.bodyPreview, 0, 400))
+        && data.verdict in ['Safe', 'Suspicious', 'High-Risk Scam']
+        && data.riskScore is number && data.riskScore >= 0 && data.riskScore <= 100
+        && isValidString(data.category, 2, 80)
+        && isValidString(data.summary, 2, 600)
+        && (!('replyGuidance' in data) || isValidString(data.replyGuidance, 0, 400))
+        && data.source in ['gemini-ai', 'heuristic']
+        && isValidString(data.createdAt, 10, 64);
+    }
+
+    // =========================================================================
+    // Collection Rules
+    // =========================================================================
+
+    match /test/connection {
+      allow get: if isSignedIn();
+      allow list, write: if false;
+    }
+
+    match /users_public/{userId} {
+      allow get: if isValidId(userId);
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isValidId(userId) && isOwner(userId) && isVerifiedUser()
+        && isValidPublicUserProfile(incoming());
+      allow update: if isValidId(userId) && isOwner(userId) && isVerifiedUser()
+        && isValidPublicUserProfile(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'district', 'state', 'photoUrl', 'verifiedIdentity', 'updatedAt', 'role'
+        ])
+        && incoming().uid == existing().uid;
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+
+    match /users/{userId}/private/profile {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create: if isValidId(userId) && isOwner(userId) && isVerifiedUser()
+        && isValidPrivateUserProfile(incoming());
+      allow update: if isValidId(userId) && isOwner(userId) && isVerifiedUser()
+        && isValidPrivateUserProfile(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'phone', 'name', 'state', 'district', 'village', 'preferredLanguage',
+          'landArea', 'landUnit', 'soilType', 'waterSource', 'farmingMethod',
+          'photoUrl', 'onboardingCompleted', 'role'
+        ])
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+
+    match /users/{userId}/pump_devices/{pumpId} {
+      allow get: if isValidId(userId) && isValidId(pumpId) && (isOwner(userId) || isAdmin());
+      allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow create: if isValidId(userId) && isValidId(pumpId) && isOwner(userId) && isVerifiedUser()
+        && isValidPumpDevice(incoming(), pumpId);
+      allow update: if isValidId(userId) && isValidId(pumpId) && isOwner(userId) && isVerifiedUser()
+        && isValidPumpDevice(incoming(), pumpId)
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'fieldName', 'wifiSsid', 'controllerType', 'endpointUrl',
+          'relayPin', 'horsePower', 'autoShutoffMinutes', 'dryRunCutoffMins',
+          'status', 'lastStartedAt', 'autoShutoffAt', 'totalRuntimeMinutes'
+        ])
+        && incoming().id == existing().id
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(userId) && isValidId(pumpId) && (isOwner(userId) || isAdmin());
+    }
+
+    match /users/{userId}/email_scans/{scanId} {
+      allow get: if isValidId(userId) && isValidId(scanId) && (isOwner(userId) || isAdmin());
+      allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow create: if isValidId(userId) && isValidId(scanId) && isOwner(userId) && isVerifiedUser()
+        && isValidEmailScan(incoming(), scanId);
+      allow update: if false;
+      allow delete: if isValidId(userId) && isValidId(scanId) && (isOwner(userId) || isAdmin());
+    }
+
+    match /marketplace/{listingId} {
+      allow get: if isValidId(listingId) && resource != null && (
+        existing().status == 'active'
+        || (isSignedIn() && existing().sellerId == request.auth.uid)
+        || isAdmin()
+      );
+      allow list: if resource.data.status == 'active'
+        || (isSignedIn() && resource.data.sellerId == request.auth.uid)
+        || isAdmin();
+      allow create: if isValidId(listingId) && isVerifiedUser()
+        && isValidMarketplaceListing(incoming())
+        && incoming().id == listingId
+        && incoming().status == 'active';
+      allow update: if isValidId(listingId) && isVerifiedUser() && (
+        (
+          existing().sellerId == request.auth.uid
+          && isValidMarketplaceListing(incoming())
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'quantityQuintals', 'pricePerQuintal', 'description', 'status', 'availableFrom', 'sellerPhotoUrl'
+          ])
+          && incoming().sellerId == existing().sellerId
+        )
+        || (
+          isAdmin()
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status'])
+          && incoming().status in ['active', 'flagged', 'sold']
+        )
+      );
+      allow delete: if isValidId(listingId) && (
+        (isVerifiedUser() && existing().sellerId == request.auth.uid) || isAdmin()
+      );
+
+      match /orders/{orderId} {
+        allow get: if isValidId(listingId) && isValidId(orderId) && resource != null && (
+          (isVerifiedUser() && (existing().buyerId == request.auth.uid || existing().sellerId == request.auth.uid))
+          || isAdmin()
+        );
+        allow list: if isAdmin() || (
+          isVerifiedUser() && (resource.data.buyerId == request.auth.uid || resource.data.sellerId == request.auth.uid)
+        );
+        allow create: if isValidId(listingId) && isValidId(orderId) && isVerifiedUser()
+          && isValidCropOrder(incoming(), listingId)
+          && incoming().id == orderId
+          && incoming().status == 'Requested'
+          && get(/databases/$(database)/documents/marketplace/$(listingId)).data.status == 'active'
+          && incoming().sellerId == get(/databases/$(database)/documents/marketplace/$(listingId)).data.sellerId;
+        allow update: if isValidId(listingId) && isValidId(orderId) && isVerifiedUser() && (
+          (
+            existing().buyerId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status'])
+            && incoming().status == 'Cancelled'
+          )
+          || (
+            (existing().sellerId == request.auth.uid || isAdmin())
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status'])
+            && incoming().status in ['Requested', 'Confirmed', 'Completed', 'Cancelled']
+          )
+        );
+        allow delete: if isAdmin();
+      }
+    }
+
+    match /success_stories/{storyId} {
+      allow get: if isValidId(storyId) && resource != null && (
+        existing().verified == true
+        || (isSignedIn() && existing().createdByUserId == request.auth.uid)
+        || isAdmin()
+      );
+      allow list: if resource.data.verified == true
+        || (isSignedIn() && resource.data.createdByUserId == request.auth.uid)
+        || isAdmin();
+      allow create: if isValidId(storyId) && isVerifiedUser()
+        && isValidSuccessStory(incoming())
+        && incoming().id == storyId;
+      allow update: if isValidId(storyId) && isVerifiedUser() && (
+        (
+          existing().createdByUserId == request.auth.uid
+          && isValidSuccessStory(incoming())
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'quote', 'farmingPractice', 'yieldBeforeQtlPerAcre',
+            'yieldAfterQtlPerAcre', 'incomeChangePct', 'waterSavedPct'
+          ])
+          && incoming().createdByUserId == existing().createdByUserId
+        )
+        || (
+          isAdmin()
+          && incoming().diff(existing()).affectedKeys().hasOnly(['verified', 'verifiedSource'])
+          && incoming().verified is bool
+        )
+      );
+      allow delete: if isValidId(storyId) && (
+        (isVerifiedUser() && existing().createdByUserId == request.auth.uid) || isAdmin()
+      );
+    }
+
+    // Default Deny Everything Else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

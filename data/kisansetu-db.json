@@ -1,0 +1,644 @@
+{
+  "users": [
+    {
+      "id": "z9cPnMdJs5Yrt7GU7tk635VLiES2",
+      "email": "s74041392@gmail.com",
+      "emailVerified": true,
+      "authProvider": "google",
+      "passwordHash": "a55fb9aa266974d8f8f00a66d7c3c29b6fd3ea238040a1f53af393cbd67d9be3",
+      "role": "farmer",
+      "name": "Sun",
+      "photoUrl": "data:image/jpeg;base64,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",
+      "farmerPhotoVerified": true,
+      "farmerPhotoVerifyNote": "Authentic personal webcam/selfie portrait of a real person with no stock watermarks or website UI elements.",
+      "state": "Haryana",
+      "district": "Karnal",
+      "village": "",
+      "preferredLanguage": "en",
+      "landArea": 2.5,
+      "landUnit": "acre",
+      "soilType": "Loamy",
+      "irrigationAvailable": true,
+      "waterSource": "Tube Well",
+      "mainCrops": [
+        "Wheat",
+        "Mustard"
+      ],
+      "experienceYears": 5,
+      "farmingMethod": "mixed",
+      "onboardingCompleted": true,
+      "createdAt": "2026-12-01T10:40:05.465Z",
+      "phone": ""
+    }
+  ],
+  "sessions": {
+    "c5bfd743da73c82958ede20ba4501b332eab73c27d7312fd": "z9cPnMdJs5Yrt7GU7tk635VLiES2"
+  },
+  "otpCodes": {},
+  "fields": [
+    {
+      "id": "fld-1",
+      "userId": "farmer-demo-1",
+      "name": "North Canal Plot",
+      "area": 2.5,
+      "unit": "acre",
+      "soilType": "Loamy",
+      "waterSource": "Tube Well + Canal",
+      "currentCrop": "Wheat",
+      "previousCrop": "Basmati Rice",
+      "sowingDate": "2026-10-28",
+      "expectedHarvestDays": 135,
+      "notes": "Demo sample field: HD-2967 variety sown after zero-till residue mulching."
+    },
+    {
+      "id": "fld-2",
+      "userId": "farmer-demo-1",
+      "name": "East Ridge Plot",
+      "area": 2,
+      "unit": "acre",
+      "soilType": "Sandy Loam",
+      "waterSource": "Drip Tube Well",
+      "currentCrop": "Mustard",
+      "previousCrop": "Moong",
+      "sowingDate": "2026-10-12",
+      "expectedHarvestDays": 120,
+      "notes": "Demo sample field: RH-749 mustard in early flowering stage."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "tsk-1",
+      "userId": "farmer-demo-1",
+      "title": "First Crown Root Initiation (CRI) irrigation check",
+      "crop": "Wheat",
+      "fieldName": "North Canal Plot",
+      "stage": "Irrigation",
+      "dueDate": "2026-11-26",
+      "completed": false,
+      "reminderEnabled": true,
+      "notes": "Verify topsoil moisture 21 days after sowing before turning on tube well."
+    },
+    {
+      "id": "tsk-2",
+      "userId": "farmer-demo-1",
+      "title": "Scout mustard buds for early aphid colonies",
+      "crop": "Mustard",
+      "fieldName": "East Ridge Plot",
+      "stage": "Pest monitoring",
+      "dueDate": "2026-11-25",
+      "completed": false,
+      "reminderEnabled": true,
+      "notes": "Check 20 plants along field border; place yellow sticky traps if needed."
+    },
+    {
+      "id": "tsk-3",
+      "userId": "farmer-demo-1",
+      "title": "Apply basal vermicompost & DAP split",
+      "crop": "Wheat",
+      "fieldName": "North Canal Plot",
+      "stage": "Fertilizer application",
+      "dueDate": "2026-11-18",
+      "completed": true,
+      "reminderEnabled": false,
+      "notes": "Completed during sowing preparation."
+    }
+  ],
+  "expenses": [
+    {
+      "id": "exp-1",
+      "userId": "farmer-demo-1",
+      "category": "Seeds",
+      "crop": "Wheat",
+      "amount": 4800,
+      "date": "2026-10-25",
+      "notes": "100 kg certified HD-2967 wheat seed (Demo record)"
+    },
+    {
+      "id": "exp-2",
+      "userId": "farmer-demo-1",
+      "category": "Fertilizers",
+      "crop": "Wheat",
+      "amount": 5400,
+      "date": "2026-10-28",
+      "notes": "DAP + Zinc + Vermicompost basal dose (Demo record)"
+    },
+    {
+      "id": "exp-3",
+      "userId": "farmer-demo-1",
+      "category": "Labour",
+      "crop": "Mustard",
+      "amount": 3200,
+      "date": "2026-10-14",
+      "notes": "Sowing & thinning labour (Demo record)"
+    },
+    {
+      "id": "exp-4",
+      "userId": "farmer-demo-1",
+      "category": "Irrigation",
+      "crop": "Wheat",
+      "amount": 1850,
+      "date": "2026-11-10",
+      "notes": "Pre-sowing palewa electricity & canal maintenance (Demo record)"
+    }
+  ],
+  "revenues": [
+    {
+      "id": "rev-1",
+      "userId": "farmer-demo-1",
+      "crop": "Wheat",
+      "expectedQuantityQuintals": 48,
+      "expectedPricePerQuintal": 2340,
+      "date": "2027-04-05",
+      "status": "estimated"
+    },
+    {
+      "id": "rev-2",
+      "userId": "farmer-demo-1",
+      "crop": "Mustard",
+      "expectedQuantityQuintals": 16,
+      "expectedPricePerQuintal": 5620,
+      "date": "2027-03-10",
+      "status": "estimated"
+    }
+  ],
+  "soilRecords": [
+    {
+      "id": "soil-1",
+      "userId": "farmer-demo-1",
+      "fieldName": "North Canal Plot",
+      "date": "2026-10-10",
+      "ph": 7.2,
+      "nitrogen": 215,
+      "phosphorus": 22,
+      "potassium": 198,
+      "organicCarbon": 0.56,
+      "texture": "Loamy",
+      "source": "laboratory",
+      "notes": "KVK Karnal Soil Health Card sample (Demo record)",
+      "moisturePercent": 62,
+      "moistureSource": "sensor"
+    },
+    {
+      "id": "soil-2",
+      "userId": "farmer-demo-1",
+      "fieldName": "East Ridge Plot",
+      "date": "2026-11-14",
+      "ph": 6.4,
+      "nitrogen": 188,
+      "phosphorus": 24,
+      "potassium": 175,
+      "organicCarbon": 0.61,
+      "moisturePercent": 46,
+      "moistureSource": "manual",
+      "texture": "Sandy Loam",
+      "source": "laboratory",
+      "notes": "Mustard ridge root zone — well-aerated drip capacity (Demo record)"
+    },
+    {
+      "id": "soil-3",
+      "userId": "farmer-demo-1",
+      "fieldName": "South Tubewell Block",
+      "date": "2026-11-09",
+      "ph": 8.1,
+      "nitrogen": 162,
+      "phosphorus": 17,
+      "potassium": 235,
+      "organicCarbon": 0.42,
+      "moisturePercent": 28,
+      "moistureSource": "manual",
+      "texture": "Clay Loam",
+      "source": "laboratory",
+      "notes": "Mild alkalinity & dry pre-sowing topsoil — gypsum + light irrigation advised (Demo record)"
+    }
+  ],
+  "irrigationLogs": [
+    {
+      "id": "irr-1",
+      "userId": "farmer-demo-1",
+      "fieldName": "North Canal Plot",
+      "crop": "Wheat",
+      "date": "2026-11-15",
+      "method": "Flood",
+      "durationHours": 3.5,
+      "waterLitres": 42000,
+      "moisturePercent": 64,
+      "dataSource": "manual"
+    },
+    {
+      "id": "irr-2",
+      "userId": "farmer-demo-1",
+      "fieldName": "East Ridge Plot",
+      "crop": "Mustard",
+      "date": "2026-11-19",
+      "method": "Drip",
+      "durationHours": 2,
+      "waterLitres": 14500,
+      "moisturePercent": 58,
+      "dataSource": "manual"
+    }
+  ],
+  "fertilizerRecords": [
+    {
+      "id": "fert-1",
+      "userId": "farmer-demo-1",
+      "fieldName": "North Canal Plot",
+      "crop": "Wheat",
+      "productName": "DAP + Zinc Sulphate",
+      "type": "NPK",
+      "quantityKg": 110,
+      "costInr": 3600,
+      "date": "2026-10-28"
+    },
+    {
+      "id": "fert-2",
+      "userId": "farmer-demo-1",
+      "fieldName": "East Ridge Plot",
+      "crop": "Mustard",
+      "productName": "Enriched Vermicompost",
+      "type": "Organic",
+      "quantityKg": 400,
+      "costInr": 2200,
+      "date": "2026-10-11"
+    }
+  ],
+  "seedRecords": [
+    {
+      "id": "seed-1",
+      "userId": "farmer-demo-1",
+      "crop": "Wheat",
+      "variety": "HD-2967 Certified",
+      "quantityKg": 100,
+      "supplier": "Haryana Seed Development Corp, Karnal",
+      "costInr": 4800,
+      "sowingSeason": "Rabi",
+      "treated": true,
+      "date": "2026-10-25"
+    }
+  ],
+  "pestRecords": [
+    {
+      "id": "pest-1",
+      "userId": "farmer-demo-1",
+      "crop": "Mustard",
+      "fieldName": "East Ridge Plot",
+      "issueType": "Weed",
+      "symptoms": "Scattered Bathua (Chenopodium) seedlings between rows",
+      "managementUsed": "Hand weeding & inter-row hoeing at 25 DAS",
+      "date": "2026-11-08"
+    }
+  ],
+  "diseaseReports": [],
+  "livestock": [
+    {
+      "id": "liv-1",
+      "userId": "farmer-demo-1",
+      "animalType": "Buffalo",
+      "count": 3,
+      "dailyMilkLitres": 24,
+      "lastVaccinationDate": "2026-09-12",
+      "nextVaccinationDue": "2027-03-12",
+      "feedNotes": "Green berseem fodder + dry wheat straw + mineral mixture",
+      "vetContact": "Dr. S.K. Rana (Nilokheri Vet Hospital) · +91-94160-11223"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "inv-1",
+      "userId": "farmer-demo-1",
+      "name": "Neem Oil 1500 PPM",
+      "category": "Pesticide",
+      "quantity": 4,
+      "unit": "Litres",
+      "reorderThreshold": 2,
+      "unitValueInr": 420,
+      "updatedAt": "2026-11-24T11:28:29.797Z"
+    },
+    {
+      "id": "inv-2",
+      "userId": "farmer-demo-1",
+      "name": "Urea (Neem Coated)",
+      "category": "Fertilizer",
+      "quantity": 1,
+      "unit": "Bags (45kg)",
+      "reorderThreshold": 2,
+      "unitValueInr": 266,
+      "updatedAt": "2026-11-24T11:28:29.797Z"
+    }
+  ],
+  "marketplace": [],
+  "equipment": [
+    {
+      "id": "eq-1",
+      "name": "Mahindra 575 DI Tractor + Laser Leveller",
+      "type": "Tractor",
+      "providerName": "Nilokheri Custom Hiring Centre",
+      "location": "Karnal, Haryana",
+      "ratePerHourInr": 850,
+      "available": true
+    },
+    {
+      "id": "eq-2",
+      "name": "Heavy Duty 7-ft Rotavator",
+      "type": "Rotavator",
+      "providerName": "Kisan Seva Kendra Cooperative",
+      "location": "Karnal, Haryana",
+      "ratePerHourInr": 600,
+      "available": true
+    },
+    {
+      "id": "eq-3",
+      "name": "Zero-Till Multi-Crop Seed Drill",
+      "type": "Seed Drill",
+      "providerName": "GreenField Agri Rentals",
+      "location": "Ludhiana, Punjab",
+      "ratePerHourInr": 700,
+      "available": true
+    },
+    {
+      "id": "eq-4",
+      "name": "Battery Knapsack Boom Sprayer (16L)",
+      "type": "Sprayer",
+      "providerName": "Gramin Agro Tools",
+      "location": "Nashik, Maharashtra",
+      "ratePerHourInr": 120,
+      "available": true
+    }
+  ],
+  "equipmentBookings": [],
+  "communityPosts": [
+    {
+      "id": "post-1",
+      "authorId": "admin-1",
+      "authorName": "Dr. Meera Deshmukh",
+      "authorRole": "verified-expert",
+      "topic": "Wheat Management",
+      "title": "Importance of the 21-Day CRI Irrigation Window in Wheat",
+      "body": "Crown Root Initiation (20–25 days after sowing) is the most critical moisture stage in wheat. Missing irrigation here reduces tiller count permanently. Avoid heavy flood irrigation if light rain is forecast within 48 hours.",
+      "likes": 14,
+      "comments": [
+        {
+          "id": "c-1",
+          "authorName": "Rajesh Kumar",
+          "authorRole": "farmer",
+          "text": "Checked our North Plot today — soil is still moist at 10 cm so waiting 3 days as advised.",
+          "createdAt": "2026-11-24T11:28:29.797Z"
+        }
+      ],
+      "createdAt": "2026-11-24T11:28:29.797Z"
+    },
+    {
+      "id": "post-2",
+      "authorId": "farmer-demo-1",
+      "authorName": "Rajesh Kumar",
+      "authorRole": "farmer",
+      "topic": "Soil Health",
+      "title": "Mulching Paddy Straw Reduced Our Pre-Sowing Irrigation Cost",
+      "body": "Using Happy Seeder instead of burning residue kept topsoil cooler and preserved moisture for 10 extra days during germination.",
+      "likes": 9,
+      "comments": [],
+      "createdAt": "2026-11-24T11:28:29.797Z"
+    }
+  ],
+  "expertAppointments": [],
+  "notifications": [
+    {
+      "id": "not-1",
+      "userId": "farmer-demo-1",
+      "type": "irrigation",
+      "title": "Wheat CRI stage approaching",
+      "message": "North Canal Plot reaches 21 days from sowing soon. Check topsoil moisture before scheduling irrigation.",
+      "read": false,
+      "createdAt": "2026-11-24T11:28:29.797Z"
+    },
+    {
+      "id": "not-2",
+      "userId": "farmer-demo-1",
+      "type": "inventory",
+      "title": "Low stock alert: Urea (Neem Coated)",
+      "message": "Only 1 bag remaining (below threshold of 2 bags). Review fertilizer inventory before top dressing.",
+      "read": false,
+      "createdAt": "2026-11-24T11:28:29.797Z"
+    }
+  ],
+  "contactSubmissions": [
+    {
+      "id": "cnt-1796122262946",
+      "name": "Ananya Verma",
+      "phoneOrEmail": "ananya.verma@gmail.com",
+      "message": "Testing clean OTP reset after sending enquiry.",
+      "recipient": "o5934492@gmail.com",
+      "verifiedContact": true,
+      "emailDispatched": false,
+      "deliveryNote": "Recorded in KISAN SETU Admin Console for o5934492@gmail.com. Configure SMTP_USER & SMTP_PASS secrets for automatic email delivery.",
+      "createdAt": "2026-12-01T10:51:02.947Z"
+    },
+    {
+      "id": "cnt-1796122155173",
+      "name": "Ramesh Patel",
+      "phoneOrEmail": "ramesh.patel@gmail.com",
+      "message": "Need support with drip irrigation schedule and soil pH testing.",
+      "recipient": "o5934492@gmail.com",
+      "verifiedContact": true,
+      "emailDispatched": false,
+      "deliveryNote": "Recorded in KISAN SETU Admin Console for o5934492@gmail.com. Configure SMTP_USER & SMTP_PASS secrets for automatic email delivery.",
+      "createdAt": "2026-12-01T10:49:15.173Z"
+    },
+    {
+      "id": "cnt-1796121974106",
+      "name": "Smoke Test Farmer",
+      "phoneOrEmail": "smoke.farmer@gmail.com",
+      "message": "Testing OTP-verified enquiry delivery to OM Prasad",
+      "recipient": "o5934492@gmail.com",
+      "verifiedContact": true,
+      "emailDispatched": false,
+      "deliveryNote": "Recorded in KISAN SETU Admin Console for o5934492@gmail.com. Configure SMTP_USER & SMTP_PASS secrets for automatic email delivery.",
+      "createdAt": "2026-12-01T10:46:14.106Z"
+    },
+    {
+      "id": "cnt-1796119737641",
+      "name": "binal souren",
+      "phoneOrEmail": "tytvhghjkgcgkcy",
+      "message": "nbvhjc",
+      "createdAt": "2026-12-01T10:08:57.641Z"
+    }
+  ],
+  "landReports": [],
+  "verifiedPhotoHashes": {
+    "576f281748bd7569c4c024863b804c49285ea089f743ea565bf175f6f42da41f": {
+      "approved": false,
+      "reason": "The image shows a cat wearing headphones and holding a drink can, not a real human person.",
+      "verifiedBy": "gemini-vision",
+      "createdAt": "2026-12-01T10:40:29.956Z"
+    },
+    "0f46696baaafe7642903099a570ceb28b5cd0be5dcb7c757733e5aad6f6921e4": {
+      "approved": false,
+      "reason": "The image is a digital illustration/cartoon rather than a genuine photograph of a real person.",
+      "verifiedBy": "gemini-vision",
+      "createdAt": "2026-12-01T10:40:51.925Z"
+    },
+    "fe8b186b0a858bf293c8549b9a9f5d9b2f68489b7e62fa08900c71b5ed38e39e": {
+      "approved": true,
+      "reason": "Authentic personal webcam/selfie portrait of a real person with no stock watermarks or website UI elements.",
+      "verifiedBy": "gemini-vision",
+      "createdAt": "2026-12-01T10:42:54.301Z"
+    }
+  },
+  "successStories": [
+    {
+      "id": "story-1",
+      "farmerName": "Rajesh Kumar",
+      "farmerPhotoUrl": "/src/assets/images/farmer_portrait_rajesh_1795518660640.jpg",
+      "crop": "Wheat",
+      "region": "North India",
+      "state": "Haryana",
+      "district": "Karnal",
+      "farmSizeAcres": 5.5,
+      "title": "Early Yellow Rust Detection & CRI Irrigation Timing Saved 22% Water",
+      "quote": "Scanning my lower wheat leaves in February caught yellow rust before it crossed two ridges, and direct buyer orders paid ₹180/qtl above local commission.",
+      "farmingPractice": "Zero-Till Wheat + Soil Health Split Urea",
+      "aiToolUsed": "AI Crop Doctor & Direct Market",
+      "yieldBeforeQtlPerAcre": 19.2,
+      "yieldAfterQtlPerAcre": 23.6,
+      "incomeChangePct": 29,
+      "waterSavedPct": 22,
+      "year": "2026",
+      "verifiedSource": "KVK Karnal Harvest Log · Verified Member",
+      "verified": true,
+      "createdAt": "2026-11-28T11:21:30.453Z"
+    },
+    {
+      "id": "story-2",
+      "farmerName": "Harpreet Singh Gill",
+      "farmerPhotoUrl": "/src/assets/images/farmer_portrait_harpreet_1795518660658.jpg",
+      "crop": "Basmati Rice",
+      "region": "North India",
+      "state": "Punjab",
+      "district": "Ludhiana",
+      "farmSizeAcres": 7,
+      "title": "Direct Seeded Basmati (DSR 1121) Cut Diesel & Transplanting Cost",
+      "quote": "By checking live wind alerts before foliar micronutrients and selling Grade-A bags directly via KISAN SETU Market, my net farm margin jumped cleanly.",
+      "farmingPractice": "Direct Seeded Rice (DSR) + Alternate Wetting & Drying",
+      "aiToolUsed": "Weather Alerts & Market Analyzer",
+      "yieldBeforeQtlPerAcre": 16.5,
+      "yieldAfterQtlPerAcre": 19.8,
+      "incomeChangePct": 31,
+      "waterSavedPct": 34,
+      "year": "2026",
+      "verifiedSource": "Ludhiana Farmer Cooperative Record",
+      "verified": true,
+      "createdAt": "2026-11-28T11:21:30.453Z"
+    },
+    {
+      "id": "story-3",
+      "farmerName": "Sunita Devi",
+      "farmerPhotoUrl": "/src/assets/images/farmer_portrait_sunita_1795518661047.jpg",
+      "crop": "Cotton",
+      "region": "West India",
+      "state": "Maharashtra",
+      "district": "Nashik",
+      "farmSizeAcres": 4,
+      "title": "Organic Neem IPM & Drip Fertigation Doubled Cotton Boll Retention",
+      "quote": "The AI Land Adviser spotted drainage spots along the black soil border so I switched to raised beds and neem cake traps instead of costly broad sprays.",
+      "farmingPractice": "Raised-Bed Drip + Pheromone Traps",
+      "aiToolUsed": "AI Land Adviser",
+      "yieldBeforeQtlPerAcre": 9.4,
+      "yieldAfterQtlPerAcre": 12.8,
+      "incomeChangePct": 38,
+      "waterSavedPct": 41,
+      "year": "2026",
+      "verifiedSource": "Sahyadri Farmer Cluster Audit",
+      "verified": true,
+      "createdAt": "2026-11-28T11:21:30.453Z"
+    },
+    {
+      "id": "story-4",
+      "farmerName": "Rameshwar Reddy",
+      "farmerPhotoUrl": "/src/assets/images/farmer_agritech_tablet_1795511551475.jpg",
+      "crop": "Tomato",
+      "region": "South India",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "farmSizeAcres": 3.2,
+      "title": "Mulched Drip Tomato & Early Blight Advisory Preserved 94% Grade-A Boxes",
+      "quote": "Receiving step-by-step Tamil & Telugu disease care saved an entire winter tomato picking when coastal humidity spiked.",
+      "farmingPractice": "Silver-Black Mulch + Stake Trellis",
+      "aiToolUsed": "AI Assistant & Crop Doctor",
+      "yieldBeforeQtlPerAcre": 112,
+      "yieldAfterQtlPerAcre": 146,
+      "incomeChangePct": 34,
+      "waterSavedPct": 36,
+      "year": "2026",
+      "verifiedSource": "Guntur Horticulture Buyer Receipt",
+      "verified": true,
+      "createdAt": "2026-11-28T11:21:30.453Z"
+    },
+    {
+      "id": "story-5",
+      "farmerName": "Mahendra Patidar",
+      "farmerPhotoUrl": "/src/assets/images/farmer_portrait_rajesh_1795518660640.jpg",
+      "crop": "Mustard",
+      "region": "West India",
+      "state": "Rajasthan",
+      "district": "Kota",
+      "farmSizeAcres": 6,
+      "title": "Sulphur Balance & Frost Watch Boosted Oil Content to 42.5%",
+      "quote": "One Soil Health Log showed low available sulphur. Correcting gypsum dose before flowering lifted both yield and oilseed buyer price.",
+      "farmingPractice": "Rhizobium + Elemental Sulphur Basal",
+      "aiToolUsed": "Soil & Crop Planner",
+      "yieldBeforeQtlPerAcre": 7.5,
+      "yieldAfterQtlPerAcre": 10.1,
+      "incomeChangePct": 35,
+      "waterSavedPct": 19,
+      "year": "2026",
+      "verifiedSource": "Hadoti Oilseed Mandi Comparison Log",
+      "verified": true,
+      "createdAt": "2026-11-28T11:21:30.453Z"
+    },
+    {
+      "id": "story-6",
+      "farmerName": "Kavita Deshmukh",
+      "farmerPhotoUrl": "/src/assets/images/farmer_portrait_sunita_1795518661047.jpg",
+      "crop": "Turmeric",
+      "region": "Central India",
+      "state": "Madhya Pradesh",
+      "district": "Indore",
+      "farmSizeAcres": 2.8,
+      "title": "Trichoderma Rhizome Treatment Eliminated Soft Rot Across Ridge Beds",
+      "quote": "Using the Land Adviser organic step-by-step Trichoderma drench before monsoon saved every rhizome mother seed bed.",
+      "farmingPractice": "Organic Trichoderma + Vermicompost Ridge",
+      "aiToolUsed": "AI Land Adviser & Direct Market",
+      "yieldBeforeQtlPerAcre": 18,
+      "yieldAfterQtlPerAcre": 24.4,
+      "incomeChangePct": 42,
+      "waterSavedPct": 27,
+      "year": "2026",
+      "verifiedSource": "Indore Spice Collective Certificate",
+      "verified": true,
+      "createdAt": "2026-11-28T11:21:30.453Z"
+    }
+  ],
+  "landParcels": [],
+  "pumpDevices": [],
+  "pumpLogs": [],
+  "emailScans": [],
+  "otpChallenges": {},
+  "otpSendRate": {
+    "smoke.farmer@gmail.com": {
+      "count": 2,
+      "windowStart": 1796121949742
+    },
+    "ramesh.patel@gmail.com": {
+      "count": 1,
+      "windowStart": 1796122134872
+    },
+    "ananya.verma@gmail.com": {
+      "count": 1,
+      "windowStart": 1796122262228
+    }
+  },
+  "usedOtpNonces": {
+    "0435330a678e7686c96a1abe8dde2890": 1796123173991,
+    "9d8958ed8545fba5d4b9a51bc787788d": 1796123335315,
+    "26137d2d0a813b633d1d1de566347be4": 1796123462693
+  }
+}
